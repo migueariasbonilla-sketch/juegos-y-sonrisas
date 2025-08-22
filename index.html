@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juegos Infantiles IETIPAM</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            background: linear-gradient(to right, #c2f0f0, #f0e5c2);
+        }
+
+        header {
+            text-align: center;
+            padding: 30px 0;
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        header img {
+            height: 80px;
+        }
+
+        header h1 {
+            margin: 10px 0 0;
+        }
+
+        header p {
+            font-style: italic;
+            margin: 5px 0 0;
+        }
+
+        .cards-container {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin: 50px auto;
+            max-width: 1200px;
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+            width: 300px;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 25px rgba(0,0,0,0.3);
+        }
+
+        .card-header {
+            padding: 20px;
+            text-align: center;
+            color: white;
+            font-size: 1.3em;
+            font-weight: bold;
+        }
+
+        .card.mision .card-header { background-color: #FF6F61; }
+        .card.vision .card-header { background-color: #6B5B95; }
+        .card.valores .card-header { background-color: #88B04B; }
+
+        .card-content {
+            padding: 20px;
+            display: none;
+            background: #f9f9f9;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from {opacity: 0;}
+            to {opacity: 1;}
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        .icon {
+            font-size: 2em;
+            margin-bottom: 10px;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <img src="logo cancha.jpeg" alt="Logo de la IETIPAM">
+        <h1>Juegos Infantiles IETIPAM</h1>
+        <p>“Diversión y aprendizaje en cada juego”</p>
+    </header>
+
+    <div class="cards-container">
+        <!-- Misión -->
+        <div class="card mision" onclick="toggleCard(this)">
+            <div class="card-header">
+                <span class="icon">🎯</span>
+                Misión
+            </div>
+            <div class="card-content">
+                <p>Diseñar y fabricar juegos infantiles seguros, duraderos y creativos desde el enfoque técnico-industrial de la IETIPAM, aplicando conocimientos adquiridos en el proceso formativo para contribuir al desarrollo integral de los niños y al mejoramiento de los espacios recreativos en la comunidad.</p>
+            </div>
+        </div>
+
+        <!-- Visión -->
+        <div class="card vision" onclick="toggleCard(this)">
+            <div class="card-header">
+                <span class="icon">👀</span>
+                Visión
+            </div>
+            <div class="card-content">
+                <p>Convertirnos en un proyecto innovador y comprometido de la IETIPAM, reconocido por el diseño y fabricación de juegos infantiles que promuevan el desarrollo físico y emocional de los niños, impulsando el aprendizaje técnico aplicado y generando un impacto positivo en entornos educativos y comunitarios.</p>
+            </div>
+        </div>
+
+        <!-- Valores -->
+        <div class="card valores" onclick="toggleCard(this)">
+            <div class="card-header">
+                <span class="icon">💎</span>
+                Valores
+            </div>
+            <div class="card-content">
+                <ul>
+                    <li><strong>Responsabilidad:</strong> Compromiso con la calidad, seguridad y funcionalidad de los juegos infantiles.</li>
+                    <li><strong>Creatividad:</strong> Aplicación de ideas innovadoras en el diseño y elaboración de juegos.</li>
+                    <li><strong>Trabajo en equipo:</strong> Colaboración activa entre los integrantes del proyecto.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleCard(card) {
+            const content = card.querySelector('.card-content');
+            content.style.display = (content.style.display === 'block') ? 'none' : 'block';
+        }
+    </script>
+</body>
+</html>
